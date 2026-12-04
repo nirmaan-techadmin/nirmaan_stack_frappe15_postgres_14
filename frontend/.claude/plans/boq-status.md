@@ -5,13 +5,27 @@ the commit message, not here.
 
 ## Active work
 
+**Production = v2.11.62 as shipped (since 2026-12-02).** What shipped is not our tip alone: Abhishek merged develop into
+`feature/boq-pricing-helper` (132942fdd) and added 11 commits on top (merged-row rules in the BCS margins and note points, the
+helper-edit guard, the Suggest Records rates job and "Previously priced"; BCS cost on screen for the Software Developer profile;
+the two React Doctor fixes). Production's tag 0871d2298 differs from origin's feature branch b7f03f7f2 only by develop's
+test-helper rename 12ff07bca (5 test / tooling files) and merge commits with no tree change.
+- **CU-2 (main dev catch-up), built:** main dev is on b7f03f7f2, migrated (`merged_into_row` on BOQ Nodes, BoQ Review Row and BoQ
+  Template Row; `Outflow Row Match.line_identity` and its rebuilt unique index; the Technology department; the Software Developer
+  Role and Role Profile from fixtures), and the merged-rows job has marked the old BoQs once (391 BoQs read: 317 current nodes and
+  452 review rows marked, 3 freed rows' copies zeroed, nothing typed kept or skipped). The pricing bundle rebuilt. Every stored
+  row's figures replay as before; the 21 AI requests are byte-identical; HVAC v92 and Electrical v76 equal production's exports.
+- **Owner ruling 2026-12-04:** BCS cost (seeing it and editing BCS rates) is for Admin, Estimates AND the Software Developer
+  profile, replacing BCS-3's "Admin and Estimates only"; the team's merge is accepted as shipped.
+- **Next:** the Fans build starts from this tip.
+
 **The tendering page's two buttons (TB).** The BoQ sheet pricing page gets a floating BoQ summary and a floating
 Calculator (look-up only). The rules are in `.claude/context/domain/boq-pricing-editor-frontend.md` § "The tendering
 page's floating tools (TB-1)".
 
 - **TB-R0, the recon:** done 2026-11-29 (the owner's answers TBR0-1 .. 7 all (a); the mockup "two buttons on the action row").
-- **TB-1, built, awaiting review (not pushed):** the action row reads "Sheet summary" (renamed only), then "BoQ summary" and
-  "Calculator" (Admin + Estimates); compact buttons, "Fast render" a switch, Full screen / Lock / Freeze columns / Save now as
+- **TB-1, shipped in v2.11.62:** the action row reads "Sheet summary" (renamed only), then "BoQ summary" and
+  "Calculator" (Admin, Estimates and, since v2.11.62, the Software Developer profile); compact buttons, "Fast render" a switch, Full screen / Lock / Freeze columns / Save now as
   icons with their names on hover - one line at 1366 and 1280 px (normal and Full screen). The BoQ summary window shows the
   hub's block (same controls and save, but no Fold button: the hub keeps it) with the current sheet's line live from the
   page's own reads and the other sheets read on open + Refresh; the Calculator window mounts the Calculator pages' component
@@ -20,7 +34,7 @@ page's floating tools (TB-1)".
   server change, no new grid prop. The before / after speed check (keyboard moves, typing in a cell, scroll, the search box, a saved rate) shows no change
   with the windows closed or open. Speed-check edits on BOQ-26-00143 "BOQ" rows 169 / 171 / 174 (column J) were typed back
   to their figures; their save trail stays in `BoQ Cell Pricing`.
-- **Next:** the deploy (frontend only: the build; no migrate, no rate file, no hooks.py).
+- **Deployed** with v2.11.62 (2026-12-02).
 
 **The catalogue-link fix (CAT).** The catalogue decides every list the screens and the AI offer, and
 nothing types a catalogue name. The rules are in `.claude/context/domain/boq-rate-master.md` §
@@ -50,7 +64,7 @@ Load-bearing invariants, "THE CATALOGUE DECIDES ...".
   list on Deactivate and Edit, the CSV preview list; v92 moves two one-item facts (Automatic Air Vent,
   Pressure Gauge) to item notes. No price, no AI request moves. The deploy note: the migrate, the
   generated type, v92.
-- **CAT-3b (Electrical v76; the last build slice), built, awaiting review (not pushed):** the load gate checks every Pricing Input a
+- **CAT-3b (Electrical v76; the last build slice), shipped in v2.11.62 (production holds v76):** the load gate checks every Pricing Input a
   config names (pipeline `rate_ref` steps, BCS margins, the summary input - the 118 rate_ref were checked by nothing before); the
   Electrical wording names catalogue values through placeholders (40 texts); the earthing rules page reads its "Bus bar" target
   from the config's top-level `code_targets` (C1 155 -> 154); the CSV download fills wording too (3 HVAC column notes show words
@@ -75,7 +89,7 @@ IS KEPT ...", and § The Suggest run store.
   Record, Row Record) with the Admin-only hooks; the write from the one runner (carried rows untouched,
   never fails a run); the daily one-year purge. Abhishek is told of the hooks.py lines and the new DocTypes
   before the pull request.
-- **SRS-2 (the rates + the page + the downloads), built, awaiting review (not pushed):** after every
+- **SRS-2 (the rates + the page + the downloads), shipped in v2.11.62:** after every
   Suggest pass that wrote rows, a follow-up job prices them through the server pricing step (the panel's
   own code) and writes priced / not priced / rates not computed; the Admin-only "AI Suggest Records" page
   under Rate Master (filters, a 50-a-page list, the row detail) and its Summary / Full Excel downloads. No

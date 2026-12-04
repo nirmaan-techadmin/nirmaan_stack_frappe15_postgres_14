@@ -125,10 +125,10 @@ conversion in CAT-1b; QR-S (a); QR-TEAM (a): C1 scoped to the BoQ / rate-master 
 - **The Add-row lists** read `item_values`, served BESIDE the config by `get_rate_category_config` (every value the category's grid
   items carry; brand from the row) - the config itself is byte-identical, so the panel and the rules page never move.
 - **`item_values` never carries a row the cost withholding drops (BCS-M1 K-F1, enforcing R-BCS-107).** For a user outside
-  Admin + Estimates, `get_rate_category_config` withholds cost (BCS-3) and THEN rebuilds `item_values` over only the rows
+  Admin, Estimates and the Software Developer profile (`bcs.may_see_bcs_cost`; owner 2026-12-04), `get_rate_category_config` withholds cost (BCS-3) and THEN rebuilds `item_values` over only the rows
   `_items_without_cost` keeps (`_item_values_without_cost` in `api/boq/rate_master.py`; the same rule, read from
   `_cost_only_inputs`, no second list), so the summary-only Electrical Pricing Input (`elec_bcs_install_per_sqft`) shows no id,
-  name or remark there. Admin, Estimates and server-side Python callers get `item_values` unchanged; where nothing is withheld it is
+  name or remark there. Admin, Estimates, the Software Developer profile and server-side Python callers get `item_values` unchanged; where nothing is withheld it is
   returned as served. Tests: `test_bcs3_role_check.py` (one positive, two negative). Known limit: the served cache (at most a minute
   per worker) can still hand a no-cost user the row's values right after an Admin deactivates it.
 - **The "Change to..." family picker** (`familyChoices(spec, items)`, CAT-2 P1): with the served catalogue a family is offered only
